@@ -1,5 +1,6 @@
 % Curriculum Vitae -- Tae Soo Kim
 % Build with XeLaTeX (e.g. `tectonic cv.tex`).
+% `tectonic cv-short.tex` builds a shorter version with experience first.
 \documentclass[11pt,letterpaper]{article}
 
 \usepackage[margin=1.5cm,bottom=52.02pt,includefoot,footskip=20.5pt]{geometry}
@@ -86,6 +87,9 @@
 
 \newcommand{\TM}{\textsuperscript{TM}}
 
+\newif\ifshort
+\ifdefined\shortcv\shorttrue\fi
+
 \begin{document}
 
 % ================================================================ header
@@ -96,19 +100,18 @@
   \href{mailto:taesoo.kim@lunit.io}{taesoo.kim@lunit.io}\\
   \href{https://taesoo-kim.github.io/}{https://taesoo-kim.github.io}\\
   \href{https://github.com/TaeSoo-Kim/}{github.com/TaeSoo-Kim}\\
-  Last updated: November, 2026
+  Last updated: December, 2026
 \end{minipage}\hspace{22.7pt}
 
 % ================================================================ objective
 \section*{Objective}
-Applied research scientist and team lead at Lunit with 10+ years across computer vision, medical AI and agentic systems.
-I led a national consortium of 23 institutions and 70+ members (6 academic labs, 8 industry partners, 9 hospitals)
-that built and open-sourced a medical foundation model, funded by the Korea Ministry of Science and ICT.
-Before that, I led the team that shipped the AI models behind Lunit INSIGHT CXR, MMG and DBT.
-I now lead the development of AI transformation (AX) products
-that bring clinical-domain agents into everyday hospital workflows.
+A builder who creates impact. As an engineering manager and applied scientist at Lunit, I take new businesses from
+zero to one: I design the product, build it with my team or by myself, and meet the customers who use it.
+I have ten years in medical AI, from the models behind Lunit INSIGHT CXR, MMG and DBT
+to foundation model and agent products built on LLMs.
 
 % ================================================================ education
+\newcommand{\educationblock}{%
 \section*{Education}
 
 \entry{Johns Hopkins University}{Baltimore, MD}
@@ -129,6 +132,8 @@ that bring clinical-domain agents into everyday hospital workflows.
   \item Graduated with general honors
   \item Minor: Robotics
 \end{cvitemsdark}
+}
+\ifshort\else\educationblock\fi
 
 % ================================================================ professional
 \section*{Professional Experience}
@@ -137,36 +142,51 @@ that bring clinical-domain agents into everyday hospital workflows.
       {Staff Applied Research Scientist, Team Lead}{2021.06 - Current}
 \begin{cvitems}
   \head{Staff Applied Research Scientist, AI Innovation Team Lead}[(2025.04 - Current)]
-  \item The AI Innovation Team of the Technology Innovation Group is responsible for identifying and building Lunit's
-        next generation of products by strategically securing necessary AI innovations.
-  \item As a team lead, I contribute by leading a team of 10+ researchers and engineers to build multi-modal
-        foundation models by securing funding opportunities by winning grants, scoping the product by meeting
-        customers and overseeing the technical architecture of our services.
-  \item I led the Lunit Consortium (6 academic labs, 8 industry partners, 9 hospitals) for the national
-        `AI-Specialized Foundation Model' project, funded by the Korea Ministry of Science and ICT.
+  \item Lead a team of 10+ researchers and engineers that builds Lunit's next products on multi-modal foundation
+        models and agents.
+  \item Scoped and delivered the national `AI-Specialized Foundation Model' project, funded by the Korea Ministry of
+        Science and ICT. Led a consortium of 23 institutions and 70+ members (6 academic labs, 8 industry partners,
+        9 hospitals), and open-sourced a medical foundation model.
         \href{https://medigatenews.com/news/2040726640}{[See news article]}
+  \item Scoped the claims agent product from the start and took it from that project into productization. I do
+        development, research, scoping and go-to-market, and I integrate it on site at Korean hospitals myself.
+  \item Built LunitOS full stack as its sole developer and PM, trusted by Lunit's founder and chairman to turn his idea
+        into a product. In internal beta with 10+ users as the replacement for the company's approval and workflow
+        system. Planned rollout to all of Lunit in January 2027.
+  \item With the Finance \& Accounting team, ingested their data and built reusable tools that are used in the monthly
+        close report.
 
   \head{Senior Applied Research Scientist, Model Team Lead}[(2022.09 - 2025.03)]
-  \item The AI Model Team developed AI models for all product line ups in the Cancer Screening Department of Lunit
-        including Lunit INSIGHT CXR\TM, Lunit INSIGHT MMG\TM\ and Lunit INSIGHT DBT\TM.
-  \item As a team lead, I managed a team of 10+ researchers and set up scalable processes for data annotation,
-        training, inference and evaluation. I initiated and drove a project to build multi-modal foundation models
-        for chest X-rays, which resulted in new automated reporting products.
-  \item We built evidence for AI algorithms for future Lunit products by executing forward looking research projects
-        that directly improved our products and publishing scientific papers.
-        (See publications: \pubref{spec-cxr}--\pubref{annotation-cost})
+  \item Managed a team of 10+ researchers that developed the AI models for Lunit INSIGHT CXR\TM, Lunit INSIGHT MMG\TM\
+        and Lunit INSIGHT DBT\TM, and set up scalable processes for data annotation, training, inference and
+        evaluation. (See publications: \pubref{spec-cxr}--\pubref{annotation-cost})
+  \item Started Lunit's chest X-ray foundation model project in summer 2023, when foundation models were at an early
+        stage. Lunit's products were supervised CNN and ViT models, and Lunit's large set of X-ray images with
+        reports was not used in any product. Persuaded Lunit's leadership to fund the project and delivered it with
+        my team.
+  \item Sensed at RSNA 2023 that agentic applications would quickly become mainstream. Designed the reporting product
+        so that the foundation model finds the findings and an LLM on the OpenAI API writes the report. The design
+        gives customers per-finding threshold tuning and report style customization.
+  \item Took the reporting proof of concept to RSNA 2024 and demonstrated it to customers at the Lunit booth myself.
+        Ran the first meeting with the first customer in early 2025. Productization started in 2025, and the product
+        is sold in the US as Foundation Model Service (FMS). Foundation models are now one of the core narratives of
+        Lunit's IR deck.
 
   \head{Senior Research Scientist, Chest X-ray Team Lead}[(2021.06 - 2022.09)]
-  \item The Chest X-ray Team of the Cancer Screening Group is in charge of developing core deep learning algorithms
-        used in the Lunit INSIGHT CXR\TM\ product line.
-  \item As a research scientist and team lead, I contribute to the product by optimizing the vision model for lesion
-        detection, adding new detectable lesions to the model, releasing AI engines and managing the team.
+  \item Led development of the core deep learning algorithms in Lunit INSIGHT CXR\TM: optimized the lesion detection
+        model, added new detectable lesions and released AI engines.
 \end{cvitems}
 
+\ifshort\pagebreak\fi
 \entry{Siemens Healthineers (Siemens Corporate Research)}{Princeton, NJ}
       {Graduate Research Intern: hosted by Dr. Shaohua Kevin Zhou}{Summer 2016}
 \begin{cvitems}
   \head{Bone Removal Project}
+\ifshort
+  \item Developed a 3D convolutional neural network with decomposed convolutions that removes bone voxels from
+        computed tomography angiography volumes. The model was deployed to commercial products.
+        (See patents: \pubref{patent-segmentation}, \pubref{patent-bone-removal}).
+\else
   \item The aim of the Bone Removal project was to develop deep learning algorithms to remove voxels representing
         bones in a computed tomography angiography volume.
   \item As an integrated software for immediate deployment in products, the bone removal software was required to be
@@ -176,8 +196,10 @@ that bring clinical-domain agents into everyday hospital workflows.
   \item My approach increased accuracy and precision while decreasing memory usage and inference time. The
         developed bone removal model was successfully deployed to commercial products.
         (See patents: \pubref{patent-segmentation}, \pubref{patent-bone-removal}).
+\fi
 \end{cvitems}
 
+\ifshort\else
 \entry{Hyundai Heavy Industries, Medical Systems Department}{Seoul, Korea}
       {Undergraduate Research Intern}{Summer 2012}
 \begin{cvitems}
@@ -188,10 +210,31 @@ that bring clinical-domain agents into everyday hospital workflows.
         cysts from breast ultrasound images. My main task involved data curation and implementation of state of the
         art machine learning algorithms.
 \end{cvitems}
+\fi
+
+\ifshort\educationblock\fi
 
 % ================================================================ academic
 \section*{Academic Experience}
 
+\ifshort
+\entry{Johns Hopkins University}{Baltimore, MD}
+      {Graduate Research Assistant}{2014-2021}
+\begin{cvitems}
+  \head{The Deep Intermodal Video Analytics (DIVA) project funded by IARPA}[(2018-2021)]
+  \item Took a leadership role in the JHU team's research, development and deployment of system deliverables.
+        Developed a zero-shot action recognition system and a simulation software for synthesizing human activities.
+        (See publications: \pubref{daszl}, \pubref{safer}, \pubref{synthetic-vehicles},
+        \pubref{synthesizing-attributes}, \pubref{unrealcv})
+  \head{Language of Surgery project funded by the Johns Hopkins Wilmer Eye Institute}[(2016-2018)]
+  \item Machine learning and computer vision lead. Developed deep learning models that recognize surgical phases and
+        assess technical skill from videos of cataract surgery.
+        (See publications: \pubref{crowdsourcing}, \pubref{cataract-phases}, \pubref{capsulorhexis})
+  \head{System for stereo reconstruction from monoscopic endoscope images}[(2014-2015)]
+  \item Developed an active stereo vision system for accurate 3D reconstruction with a pattern generating laser in the
+        working channel of an endoscope. (See patent: \pubref{patent-endoscope})
+\end{cvitems}
+\else
 \entry{Johns Hopkins University}{Baltimore, MD}
       {Graduate Research Assistant}{2018-2021}
 \begin{cvitems}
@@ -234,8 +277,10 @@ that bring clinical-domain agents into everyday hospital workflows.
   \item With a solution costing under a 100 dollars added to the endoscope, I developed a system capable of accurate
         3D reconstruction using monoscopic endoscope images. (See patent: \pubref{patent-endoscope} )
 \end{cvitems}
+\fi
 
 % ================================================================ teaching
+\ifshort\else
 \section*{Teaching}
 \begin{cvbullets}
   \dated{\textbf{Head Teaching Assistant} at Johns Hopkins University}{Fall 2015,2016}
@@ -247,22 +292,24 @@ that bring clinical-domain agents into everyday hospital workflows.
   \dated{\textbf{Head Teaching Assistant} at Johns Hopkins University}{Spring 2015}
         {\textbf{\textit{Data Structures}} \textit{(Dr. Sara More)}}
 \end{cvbullets}
+\fi
 
 % ================================================================ skills / languages
-\begin{minipage}[t]{0.49\textwidth}
+\begin{minipage}[t]{0.68\textwidth}
   \section*{Skills}
   \begin{cvbullets}[itemsep=3.4pt]
     \raggedright
-    \item \lbl{Machine Learning/Computer Vision:}Python,
-          Pytorch, Keras, Tensorflow, Opencv, Matlab, Docker
-    \item \lbl{Simulation:}UnrealEngine, UnrealCV, Axis-Neuron,
-          ROS
-    \item \lbl{Other:}Html, Php, Javascript, Java, SQL,
-          Android-Studio, Confluence
+    \item \lbl{LLM and agents:}OpenAI API, agent design and tool use, MCP (FastMCP), RAG (Qdrant, embedding and
+          reranker models), LLM evaluation (DeepEval), tracing (Phoenix), agentic coding tools
+    \item \lbl{Model development:}Python, PyTorch, Hugging Face Transformers, PEFT and LoRA fine-tuning,
+          multi-modal foundation models
+    \item \lbl{Full stack:}FastAPI, TypeScript and JavaScript, React, Next.js, PostgreSQL, SQLite, Slack Bolt
+    \item \lbl{Infrastructure:}Docker, Docker Compose, GitHub Actions, GPU servers
+    \item \lbl{Simulation:}UnrealEngine, UnrealCV, Axis-Neuron, ROS
   \end{cvbullets}
 \end{minipage}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{minipage}[t]{0.28\textwidth}
   \section*{Languages}
   \begin{cvbullets}
     \item \lbl{Korean:}Native
@@ -288,7 +335,6 @@ that bring clinical-domain agents into everyday hospital workflows.
 \end{cvbullets}
 
 % ================================================================ publications
-\clearpage
 \section*{Publications}
 \begin{publications}
   \pub{deceptive-grounding}
