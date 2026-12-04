@@ -3,8 +3,11 @@
 % `tectonic cv-short.tex` builds a shorter version with experience first.
 \documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=1.5cm,bottom=52.02pt,includefoot,footskip=20.5pt]{geometry}
+\usepackage[margin=1.7cm,bottom=52.02pt,includefoot,footskip=20.5pt]{geometry}
 \usepackage{fontspec}
+\setmainfont{SourceSansPro-Regular.otf}[BoldFont=SourceSansPro-Semibold.otf,
+  ItalicFont=SourceSansPro-RegularIt.otf, BoldItalicFont=SourceSansPro-SemiboldIt.otf]
+\linespread{1.06}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
@@ -14,7 +17,8 @@
 
 % ---------------------------------------------------------------- colors
 \colorlet{ink}{black!90}
-\colorlet{muted}{black!60}
+\colorlet{muted}{black!55}
+\colorlet{body}{black!82}
 \colorlet{accent}{MidnightBlue}
 
 % ---------------------------------------------------------------- page
@@ -29,44 +33,58 @@
 \AtBeginDocument{\color{ink}}
 
 % ---------------------------------------------------------------- sections
-\titleformat{\section}{\Large\scshape\color{accent}}{}{0pt}{}[{\titlerule}]
+\titleformat{\section}{\normalsize\bfseries\color{accent}\addfontfeatures{LetterSpace=6.0}}{}{0pt}{\MakeUppercase}[{\color{accent!40}\titlerule}]
 \titlespacing*{\section}{0pt}{16.5pt}{7.4pt}
 
 % ---------------------------------------------------------------- lengths
 \newlength{\entryindent}\setlength{\entryindent}{13.94pt}
 \newlength{\itemindentx}\setlength{\itemindentx}{37.94pt}
 
+% ---------------------------------------------------------------- page breaks
+% With \raggedbottom every break costs the same, so negative penalties pull breaks
+% to section and list starts and leave pages half empty. Neutral penalties fill the page.
+\makeatletter\@secpenalty=0\makeatother
+\setlist{beginpenalty=10000,midpenalty=0,endpenalty=0}
+% Start a new page unless at least #1 of room is left.
+\newcommand{\keeproom}[1]{\par\begingroup\dimen0=#1\relax\dimen2=\pagegoal
+  \advance\dimen2-\pagetotal\ifdim\dimen0>\dimen2\ifdim\dimen2>0pt\vfil\fi\break\fi\endgroup}
+% Keep a section title with the start of its content.
+\let\plainsection\section
+\renewcommand{\section}{\ifinner\else\keeproom{9\baselineskip}\fi\plainsection}
 % ---------------------------------------------------------------- entries
 % \entry{Organization}{Location}{Role}{Dates}
 \makeatletter
 \newcommand{\entry}[4]{%
+  \keeproom{6\baselineskip}%
   \par\if@nobreak\vskip 2.3pt\else\vskip 8.3pt\fi
   {\leftskip=\entryindent\rightskip=1.87pt
-   \textbf{#1}\hfill #2\par\nobreak\vskip 1.5pt
-   {\small #3\hfill #4\par}}\nobreak}
+   {\large\textbf{#1}}\hfill {\small\color{muted}#2}\par\nobreak\vskip 1.5pt
+   {\leavevmode\small\color{muted}#3\hfill #4\par}}\nobreak}
 \makeatother
 
 % Dash list under an entry. Plain \item is a muted detail line;
 % \head{Bold title}[trailing text] is a dark sub-heading line.
 \newlist{cvitems}{itemize}{1}
-\setlist[cvitems]{label={--}, leftmargin=\itemindentx, labelsep=5.45pt,
-  topsep=4.8pt, partopsep=0pt, itemsep=4pt, parsep=0pt,
-  before=\small\color{muted}, after=\vspace{-4.8pt}}
+\setlist[cvitems]{label={\color{accent!60}\textbullet}, leftmargin=\itemindentx, labelsep=5.45pt,
+  topsep=4.8pt, partopsep=0pt, itemsep=4.6pt, parsep=0pt,
+  before=\small\color{body}, after=\vspace{-4.8pt}}
 \NewDocumentCommand{\head}{m o}{%
-  \item[{\normalsize\color{ink}\bfseries --}]%
-  {\color{ink}\textbf{#1}\IfValueT{#2}{ #2}}}
+  \keeproom{4\baselineskip}\vspace{3pt}\item[]\hspace*{-11pt}%
+  {\normalsize\color{ink}\textbf{#1}\IfValueT{#2}{\hfill{\small\color{muted}#2}}}}
+% Bold lead-in at the start of a bullet
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
 
 % Bullet lists (teaching, skills, service)
 % Same list in dark text, for education details
 \newenvironment{cvitemsdark}
-  {\begin{cvitems}[label={\bfseries --}, before=\small\color{ink}, topsep=4.1pt, after=\vspace{-3.8pt}]}
+  {\begin{cvitems}[before=\small\color{body}, topsep=4.1pt, after=\vspace{-3.8pt}]}
   {\end{cvitems}}
 
 \newlist{cvbullets}{itemize}{1}
 \setlist[cvbullets]{label=\textbullet, leftmargin=\entryindent, labelsep=5.4pt,
   topsep=2pt, partopsep=0pt, itemsep=4.4pt, parsep=0pt, before=\small}
 % \dated{first line}{date}{second line}
-\newcommand{\dated}[3]{\item #1\hfill #2\hspace*{3.3pt}\null\\[1.5pt]#3}
+\newcommand{\dated}[3]{\item #1\hfill #2\hspace*{3.3pt}\null\\*[1.5pt]#3}
 
 % ---------------------------------------------------------------- publications
 \newcommand{\me}{\textbf{T.S.~KIM}}
@@ -141,44 +159,43 @@ to foundation model and agent products built on LLMs.
 \entry{Lunit}{Seoul, Korea}
       {Staff Applied Research Scientist, Team Lead}{2021.06 - Current}
 \begin{cvitems}
-  \head{Staff Applied Research Scientist, AI Innovation Team Lead}[(2025.04 - Current)]
-  \item Lead a team of 10+ researchers and engineers that builds Lunit's next products on multi-modal foundation
+  \head{Staff Applied Research Scientist, AI Innovation Team Lead}[2025.04 - Current]
+  \item \lead{Team.} Lead a team of 10+ researchers and engineers that builds Lunit's next products on multi-modal foundation
         models and agents.
-  \item Scoped and delivered the national `AI-Specialized Foundation Model' project, funded by the Korea Ministry of
+  \item \lead{National foundation model project.} Scoped and delivered the national `AI-Specialized Foundation Model' project, funded by the Korea Ministry of
         Science and ICT. Led a consortium of 23 institutions and 70+ members (6 academic labs, 8 industry partners,
         9 hospitals), and open-sourced a medical foundation model.
         \href{https://medigatenews.com/news/2040726640}{[See news article]}
-  \item Scoped the claims agent product from the start and took it from that project into productization. I do
+  \item \lead{Claims agent.} Scoped the claims agent product from the start and took it from that project into productization. I do
         development, research, scoping and go-to-market, and I integrate it on site at Korean hospitals myself.
-  \item Started and designed Dobby, a harness where the team does the work and an agent keeps track of the context on
+  \item \lead{Dobby.} Started and designed Dobby, a harness where the team does the work and an agent keeps track of the context on
         its own. Since April 2026, Dobby reads the team wiki, Jira, GitHub pull requests and Slack and updates an agent
         knowledge layer that feeds every team member's agent harness. It now tracks 10+ projects and workstreams
         across 100+ documents. An agent built on OpenAI Codex that knows the team's context
         reviews our pull requests. Inspired by Karpathy's llm-wiki. Dobby inspired LunitOS.
-  \item Built LunitOS full stack as its sole developer and PM, trusted by Lunit's leadership. In internal beta with 10+ users as the replacement for the company's approval and workflow
+  \item \lead{LunitOS.} Built LunitOS full stack as its sole developer and PM, trusted by Lunit's leadership. In internal beta with 10+ users as the replacement for the company's approval and workflow
         system. Planned rollout to all of Lunit in January 2027.
-  \item As the internal AX forward deployed engineer (FDE) for the Finance \& Accounting department, converted
+  \item \lead{Internal AX.} As the internal AX forward deployed engineer (FDE) for the Finance \& Accounting department, converted
         manually tracked data into reusable data stores, built an MCP server with 12 tools on top of them, and built
         the agent harness that operates it. The department uses it in the monthly close report.
 
-  \head{Senior Applied Research Scientist, Model Team Lead}[(2022.09 - 2025.03)]
-  \item Managed a team of 10+ researchers that developed the AI models for Lunit INSIGHT CXR\TM, Lunit INSIGHT MMG\TM\
+  \head{Senior Applied Research Scientist, Model Team Lead}[2022.09 - 2025.03]
+  \item \lead{Team.} Managed a team of 10+ researchers that developed the AI models for Lunit INSIGHT CXR\TM, Lunit INSIGHT MMG\TM\
         and Lunit INSIGHT DBT\TM, and set up scalable processes for data annotation, training, inference and
         evaluation. (See publications: \pubref{spec-cxr}--\pubref{annotation-cost})
-  \item Started Lunit's chest X-ray foundation model project in summer 2023, when foundation models were at an early
+  \item \lead{Chest X-ray foundation model.} Started Lunit's chest X-ray foundation model project in summer 2023, when foundation models were at an early
         stage. Lunit's products were supervised CNN and ViT models, and Lunit's large set of X-ray images with
         reports was not used in any product. Persuaded Lunit's leadership to fund the project and delivered it with
         my team.
-  \item Sensed at RSNA 2023 that agentic applications would quickly become mainstream. Designed the reporting product
+  \item \lead{Product design.} Sensed at RSNA 2023 that agentic applications would quickly become mainstream. Designed the reporting product
         so that the foundation model finds the findings and an LLM on the OpenAI API writes the report. The design
         gives customers per-finding threshold tuning and report style customization.
-  \item Took the reporting proof of concept to RSNA 2024 and demonstrated it to customers at the Lunit booth myself.
+  \item \lead{Foundation Model Service (FMS).} Took the reporting proof of concept to RSNA 2024 and demonstrated it to customers at the Lunit booth myself.
         Ran the first meeting with the first customer in early 2025. Productization started in 2025, and the product
         is sold in the US as Foundation Model Service (FMS). Foundation models are now one of the core narratives of
         Lunit's IR deck.
 
-  \ifshort\pagebreak\fi
-  \head{Senior Research Scientist, Chest X-ray Team Lead}[(2021.06 - 2022.09)]
+  \head{Senior Research Scientist, Chest X-ray Team Lead}[2021.06 - 2022.09]
   \item Led development of the core deep learning algorithms in Lunit INSIGHT CXR\TM: optimized the lesion detection
         model, added new detectable lesions and released AI engines.
 \end{cvitems}
@@ -226,16 +243,16 @@ to foundation model and agent products built on LLMs.
 \entry{Johns Hopkins University}{Baltimore, MD}
       {Graduate Research Assistant}{2014-2021}
 \begin{cvitems}
-  \head{The Deep Intermodal Video Analytics (DIVA) project funded by IARPA}[(2018-2021)]
+  \head{The Deep Intermodal Video Analytics (DIVA) project funded by IARPA}[2018-2021]
   \item Took a leadership role in the JHU team's research, development and deployment of system deliverables.
         Developed a zero-shot action recognition system and a simulation software for synthesizing human activities.
         (See publications: \pubref{daszl}, \pubref{safer}, \pubref{synthetic-vehicles},
         \pubref{synthesizing-attributes}, \pubref{unrealcv})
-  \head{Language of Surgery project funded by the Johns Hopkins Wilmer Eye Institute}[(2016-2018)]
+  \head{Language of Surgery project funded by the Johns Hopkins Wilmer Eye Institute}[2016-2018]
   \item Machine learning and computer vision lead. Developed deep learning models that recognize surgical phases and
         assess technical skill from videos of cataract surgery.
         (See publications: \pubref{crowdsourcing}, \pubref{cataract-phases}, \pubref{capsulorhexis})
-  \head{System for stereo reconstruction from monoscopic endoscope images}[(2014-2015)]
+  \head{System for stereo reconstruction from monoscopic endoscope images}[2014-2015]
   \item Developed an active stereo vision system for accurate 3D reconstruction with a pattern generating laser in the
         working channel of an endoscope. (See patent: \pubref{patent-endoscope})
 \end{cvitems}
