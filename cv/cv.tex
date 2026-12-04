@@ -5,8 +5,9 @@
 
 \usepackage[margin=1.7cm,bottom=52.02pt,includefoot,footskip=20.5pt]{geometry}
 \usepackage{fontspec}
-\setmainfont{SourceSansPro-Regular.otf}[BoldFont=SourceSansPro-Semibold.otf,
-  ItalicFont=SourceSansPro-RegularIt.otf, BoldItalicFont=SourceSansPro-SemiboldIt.otf]
+% Fira Sans keeps `-' as U+002D in the PDF text layer (Source Sans maps it to U+2011).
+\setmainfont{FiraSans-Regular.otf}[Scale=0.94, BoldFont=FiraSans-SemiBold.otf,
+  ItalicFont=FiraSans-Italic.otf, BoldItalicFont=FiraSans-SemiBoldItalic.otf]
 \linespread{1.06}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{titlesec}
