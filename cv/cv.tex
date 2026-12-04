@@ -3,7 +3,7 @@
 % `tectonic cv-short.tex` builds a shorter version with experience first.
 \documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=1.7cm,bottom=52.02pt,includefoot,footskip=20.5pt]{geometry}
+\usepackage[margin=1.7cm,top=1.35cm,bottom=46pt,includefoot,footskip=20.5pt]{geometry}
 \usepackage{fontspec}
 % Fira Sans keeps `-' as U+002D in the PDF text layer (Source Sans maps it to U+2011).
 \setmainfont{FiraSans-Regular.otf}[Scale=0.94, BoldFont=FiraSans-SemiBold.otf,
@@ -96,7 +96,7 @@
 \newlist{publications}{enumerate}{1}
 \setlist[publications]{label={[\arabic*]}, ref={[\arabic*]}, align=right,
   leftmargin=27.9pt, labelwidth=17pt, labelsep=10.9pt,
-  topsep=2.5pt, partopsep=0pt, itemsep=4.5pt, parsep=0pt, before={\frenchspacing\pubsetup}}
+  topsep=2.5pt, partopsep=0pt, itemsep=3.4pt, parsep=0pt, before={\frenchspacing\pubsetup}}
 % \pub{key}{authors}{title}{venue}{year}
 \newcommand{\pub}[5]{\item\label{pub:#1}#2, ``#3'', in \textit{#4}, #5.}
 \newcommand{\pubref}[1]{\ref{pub:#1}}
@@ -347,6 +347,8 @@ to foundation model and agent products built on LLMs.
 \vspace{3.5pt}
 \section*{Service}
 \begin{cvbullets}
+  \dated{\textbf{Host} of Lunit's first hackathon on the national-project AI model, sponsored by OpenAI}{2026}
+        {\textit{About 70 developers and clinicians built with Lunit's LLM in a Codex harness.}}
   \dated{\textbf{Organizer} of ICCV Multi-Modal Foundation Models for Cancer Detection and Prevention Workshop}{2025.10}
         {\textit{As part of the organization team, I contributed by preparing the proposal, recruiting event speakers and overseeing the
          program.}}
@@ -439,6 +441,10 @@ to foundation model and agent products built on LLMs.
       {\me\ and A.~Reiter}
       {Interpretable 3D human action analysis with temporal convolutional networks}
       {CVPR-W}{2017}
+  \pub{patent-surgical-skill}
+      {S.~Sikder, S.~Vedula, G.~D.~Hager, \me, C.-M.~Huang, K.~Park, A.~Malpani, and B.~Wan}
+      {Systems and methods for assessing surgical skill}
+      {US Patent 12,784,615}{2026}
   \pub{patent-segmentation}
       {S.~K.~Zhou, M.~Chen, H.~Ding, B.~Georgescu, M.~A.~Gulsun, \me, A.~P.~Kiraly, X.~Lu, J.-h.~Park, P.~Sharma, S.~Sun, D.~Xu, Z.~Xi, and Y.~Zheng}
       {Method and system for artificial intelligence based medical image segmentation}
