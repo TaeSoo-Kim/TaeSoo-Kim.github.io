@@ -1,6 +1,5 @@
 % Curriculum Vitae -- Tae Soo Kim
 % Build with XeLaTeX (e.g. `tectonic cv.tex`).
-% `tectonic cv-short.tex` builds a shorter version with experience first.
 \documentclass[11pt,letterpaper]{article}
 
 \usepackage[margin=1.7cm,top=1.35cm,bottom=46pt,includefoot,footskip=20.5pt]{geometry}
@@ -106,9 +105,6 @@
 
 \newcommand{\TM}{\textsuperscript{TM}}
 
-\newif\ifshort
-\ifdefined\shortcv\shorttrue\fi
-
 \begin{document}
 
 % ================================================================ header
@@ -128,31 +124,6 @@ An impact-driven builder and leader. As an engineering manager and applied scien
 zero to one: I design the product, build it with my team, and meet the customers who use it.
 I have ten years in medical AI, from the models behind Lunit INSIGHT CXR, MMG and DBT
 to foundation model and agent products built on LLMs.
-
-% ================================================================ education
-\newcommand{\educationblock}{%
-\section*{Education}
-
-\entry{Johns Hopkins University}{Baltimore, MD}
-      {Ph.D. in Computer Science, Advisor: Dr. Gregory D. Hager}{2015--2021}
-\begin{cvitemsdark}
-  \item Thesis: ``Model-driven and Data-driven Methods for Recognizing Compositional Interactions from Videos''
-\end{cvitemsdark}
-
-\entry{Johns Hopkins University}{Baltimore, MD}
-      {M.S. in Computer Science, Advisor: Dr. Russell Taylor and Dr. Austin Reiter}{2014--2015}
-\begin{cvitemsdark}
-  \item Thesis: ``3D Reconstruction System using a Flexible Endoscope and a Laser''
-\end{cvitemsdark}
-
-\entry{Johns Hopkins University}{Baltimore, MD}
-      {B.S.E in Computer Science}{2010--2014}
-\begin{cvitemsdark}
-  \item Graduated with general honors
-  \item Minor: Robotics
-\end{cvitemsdark}
-}
-\ifshort\else\educationblock\fi
 
 % ================================================================ professional
 \section*{Professional Experience}
@@ -208,11 +179,6 @@ to foundation model and agent products built on LLMs.
       {Graduate Research Intern: hosted by Dr. Shaohua Kevin Zhou}{Summer 2016}
 \begin{cvitems}
   \head{Bone Removal Project}
-\ifshort
-  \item Developed a 3D convolutional neural network with decomposed convolutions that removes bone voxels from
-        computed tomography angiography volumes. The model was deployed to commercial products.
-        (See patents: \pubref{patent-segmentation}, \pubref{patent-bone-removal}).
-\else
   \item The aim of the Bone Removal project was to develop deep learning algorithms to remove voxels representing
         bones in a computed tomography angiography volume.
   \item As an integrated software for immediate deployment in products, the bone removal software was required to be
@@ -222,10 +188,8 @@ to foundation model and agent products built on LLMs.
   \item My approach increased accuracy and precision while decreasing memory usage and inference time. The
         developed bone removal model was successfully deployed to commercial products.
         (See patents: \pubref{patent-segmentation}, \pubref{patent-bone-removal}).
-\fi
 \end{cvitems}
 
-\ifshort\else
 \entry{Hyundai Heavy Industries, Medical Systems Department}{Seoul, Korea}
       {Undergraduate Research Intern}{Summer 2012}
 \begin{cvitems}
@@ -236,31 +200,32 @@ to foundation model and agent products built on LLMs.
         cysts from breast ultrasound images. My main task involved data curation and implementation of state of the
         art machine learning algorithms.
 \end{cvitems}
-\fi
 
-\ifshort\educationblock\fi
+% ================================================================ education
+\section*{Education}
+
+\entry{Johns Hopkins University}{Baltimore, MD}
+      {Ph.D. in Computer Science, Advisor: Dr. Gregory D. Hager}{2015--2021}
+\begin{cvitemsdark}
+  \item Thesis: ``Model-driven and Data-driven Methods for Recognizing Compositional Interactions from Videos''
+\end{cvitemsdark}
+
+\entry{Johns Hopkins University}{Baltimore, MD}
+      {M.S. in Computer Science, Advisor: Dr. Russell Taylor and Dr. Austin Reiter}{2014--2015}
+\begin{cvitemsdark}
+  \item Thesis: ``3D Reconstruction System using a Flexible Endoscope and a Laser''
+\end{cvitemsdark}
+
+\entry{Johns Hopkins University}{Baltimore, MD}
+      {B.S.E in Computer Science}{2010--2014}
+\begin{cvitemsdark}
+  \item Graduated with general honors
+  \item Minor: Robotics
+\end{cvitemsdark}
 
 % ================================================================ academic
 \section*{Academic Experience}
 
-\ifshort
-\entry{Johns Hopkins University}{Baltimore, MD}
-      {Graduate Research Assistant}{2014-2021}
-\begin{cvitems}
-  \head{The Deep Intermodal Video Analytics (DIVA) project funded by IARPA}[2018-2021]
-  \item Took a leadership role in the JHU team's research, development and deployment of system deliverables.
-        Developed a zero-shot action recognition system and a simulation software for synthesizing human activities.
-        (See publications: \pubref{daszl}, \pubref{safer}, \pubref{synthetic-vehicles},
-        \pubref{synthesizing-attributes}, \pubref{unrealcv})
-  \head{Language of Surgery project funded by the Johns Hopkins Wilmer Eye Institute}[2016-2018]
-  \item Machine learning and computer vision lead. Developed deep learning models that recognize surgical phases and
-        assess technical skill from videos of cataract surgery.
-        (See publications: \pubref{crowdsourcing}, \pubref{cataract-phases}, \pubref{capsulorhexis})
-  \head{System for stereo reconstruction from monoscopic endoscope images}[2014-2015]
-  \item Developed an active stereo vision system for accurate 3D reconstruction with a pattern generating laser in the
-        working channel of an endoscope. (See patent: \pubref{patent-endoscope})
-\end{cvitems}
-\else
 \entry{Johns Hopkins University}{Baltimore, MD}
       {Graduate Research Assistant}{2018-2021}
 \begin{cvitems}
@@ -303,10 +268,8 @@ to foundation model and agent products built on LLMs.
   \item With a solution costing under a 100 dollars added to the endoscope, I developed a system capable of accurate
         3D reconstruction using monoscopic endoscope images. (See patent: \pubref{patent-endoscope} )
 \end{cvitems}
-\fi
 
 % ================================================================ teaching
-\ifshort\else
 \section*{Teaching}
 \begin{cvbullets}
   \dated{\textbf{Head Teaching Assistant} at Johns Hopkins University}{Fall 2015,2016}
@@ -318,7 +281,6 @@ to foundation model and agent products built on LLMs.
   \dated{\textbf{Head Teaching Assistant} at Johns Hopkins University}{Spring 2015}
         {\textbf{\textit{Data Structures}} \textit{(Dr. Sara More)}}
 \end{cvbullets}
-\fi
 
 % ================================================================ skills / languages
 \begin{minipage}[t]{0.68\textwidth}
